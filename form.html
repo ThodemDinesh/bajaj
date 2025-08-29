@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Bajaj API Test</title>
+</head>
+<body>
+  <form id="myForm">
+    Name: <input type="text" id="name"><br>
+    College: <input type="text" id="clg"><br>
+    Email: <input type="text" id="email"><br>
+    Admission No: <input type="text" id="admission"><br>
+    <button type="submit">Submit</button>
+  </form>
+
+  <script>
+    document.getElementById("myForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const data = {
+        name: document.getElementById("name").value,
+        clg: document.getElementById("clg").value,
+        email: document.getElementById("email").value,
+        admission_number: document.getElementById("admission").value
+      };
+      const res = await fetch("http://localhost:3000/submit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data)
+      });
+      const result = await res.json();
+      console.log(result);
+      alert(JSON.stringify(result));
+    });
+  </script>
+</body>
+</html>
